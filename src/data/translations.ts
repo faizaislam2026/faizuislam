@@ -16,7 +16,7 @@ export const t: Record<Lang, Dict> = {
     testTitle: "Testimonials", testEmpty: "Client reviews will be shown here once real feedback is available.",
     faqTitle: "FAQ", contactTitle: "Let's Work Together",
     name: "Full Name", email: "Email Address", subject: "Subject", service: "Service", message: "Message",
-    send: "Send Message", sending: "Sending…", ok: "Thank you! Your message has been sent.", err: "Something went wrong. Please email or WhatsApp me directly.",
+    send: "Send via Email", sendWa: "Send via WhatsApp", ok: "Your email/WhatsApp app has opened with your message. Please press send there.",
     location: "Location", rights: "All Rights Reserved.", footerText: "Graphic & Web Designer crafting visual identities and elegant digital experiences.", top: "Back to top",
   },
   bn: {
@@ -33,7 +33,7 @@ export const t: Record<Lang, Dict> = {
     testTitle: "ক্লায়েন্ট রিভিউ", testEmpty: "বাস্তব ফিডব্যাক পাওয়া গেলে রিভিউ এখানে দেখানো হবে।",
     faqTitle: "প্রশ্নোত্তর", contactTitle: "চলুন একসাথে কাজ করি",
     name: "পূর্ণ নাম", email: "ইমেইল", subject: "বিষয়", service: "সার্ভিস", message: "বার্তা",
-    send: "বার্তা পাঠান", sending: "পাঠানো হচ্ছে…", ok: "ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে।", err: "কিছু সমস্যা হয়েছে। সরাসরি ইমেইল বা হোয়াটসঅ্যাপ করুন।",
+    send: "ইমেইলে পাঠান", sendWa: "হোয়াটসঅ্যাপে পাঠান", ok: "আপনার ইমেইল/হোয়াটসঅ্যাপ অ্যাপে বার্তা খুলেছে। সেখান থেকে সেন্ড চাপুন।",
     location: "অবস্থান", rights: "সর্বস্বত্ব সংরক্ষিত।", footerText: "গ্রাফিক ও ওয়েব ডিজাইনার, ভিজ্যুয়াল আইডেন্টিটি ও মার্জিত ডিজিটাল অভিজ্ঞতা নির্মাণে নিবেদিত।", top: "উপরে যান",
   },
 };

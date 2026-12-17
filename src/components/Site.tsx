@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import * as L from "lucide-react";
@@ -31,7 +31,7 @@ export default function Site() {
   const [filter, setFilter] = useState("all");
   const [sel, setSel] = useState<Project | null>(null);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
-  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
+  const [status, setStatus] = useState<"idle" | "ok">("idle");
   const [errs, setErrs] = useState<Record<string, string>>({});
   const tr = t[lang] as Record<string, string> & { nav: string[] };
 
@@ -51,20 +51,19 @@ export default function Site() {
   const shown = projects.filter((p) => filter === "all" || p.category === filter);
   const waLink = `https://wa.me/${personal.whatsapp}`;
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget); const d = Object.fromEntries(f) as Record<string, string>;
+  function go(kind: "email" | "wa") {
+    const form = document.getElementById("contact-form") as HTMLFormElement;
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const er: Record<string, string> = {};
     if (!d.name?.trim()) er.name = "Required";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email ?? "")) er.email = "Invalid email";
     if (!d.subject?.trim()) er.subject = "Required";
     if ((d.message ?? "").trim().length < 10) er.message = "At least 10 characters";
     setErrs(er); if (Object.keys(er).length) return;
-    setStatus("sending");
-    try {
-      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
-      if (!r.ok) throw new Error(); setStatus("ok"); (e.target as HTMLFormElement).reset();
-    } catch { setStatus("err"); }
+    const body = `Name: ${d.name}\nEmail: ${d.email}\nService: ${d.service}\n\n${d.message}`;
+    if (kind === "email") window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
+    else window.open(`${waLink}?text=${encodeURIComponent(`${d.subject}\n\n${body}`)}`, "_blank", "noopener,noreferrer");
+    setStatus("ok");
   }
   const field = "w-full bg-bg2 border border-line rounded-xl px-4 py-3 focus:border-gold outline-none";
   const sec = "max-w-6xl mx-auto px-6 py-24";
@@ -150,14 +149,13 @@ export default function Site() {
               <a className="flex gap-3 items-center hover:text-gold" href={waLink} target="_blank" rel="noopener noreferrer"><L.MessageCircle size={18} className="text-gold" />{personal.whatsappDisplay}</a>
               <p className="flex gap-3 items-center"><L.MapPin size={18} className="text-gold" />{personal.location}</p><Social />
             </div>
-            <form onSubmit={submit} noValidate className="md:col-span-3 grid gap-4">
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+            <form id="contact-form" onSubmit={(e) => { e.preventDefault(); go("email"); }} noValidate className="md:col-span-3 grid gap-4">
               {([["name", tr.name, "text"], ["email", tr.email, "email"], ["subject", tr.subject, "text"]] as const).map(([n, label, type]) => (
                 <div key={n}><label htmlFor={n} className="text-sm text-mute block mb-1">{label}</label><input id={n} name={n} type={type} className={field} aria-invalid={!!errs[n]} />{errs[n] && <p role="alert" className="text-red-400 text-xs mt-1">{errs[n]}</p>}</div>))}
               <div><label htmlFor="service" className="text-sm text-mute block mb-1">{tr.service}</label><select id="service" name="service" className={field}>{services.map(([en]) => <option key={en}>{en}</option>)}</select></div>
               <div><label htmlFor="message" className="text-sm text-mute block mb-1">{tr.message}</label><textarea id="message" name="message" rows={5} className={field} aria-invalid={!!errs.message} />{errs.message && <p role="alert" className="text-red-400 text-xs mt-1">{errs.message}</p>}</div>
-              <button disabled={status === "sending"} className="bg-gold text-black rounded-full py-3 hover:opacity-90 disabled:opacity-50">{status === "sending" ? tr.sending : tr.send}</button>
-              <p role="status" className={status === "ok" ? "text-gold" : "text-red-400"}>{status === "ok" ? tr.ok : status === "err" ? tr.err : ""}</p>
+              <div className="flex flex-wrap gap-3"><button type="submit" className="bg-gold text-black rounded-full px-7 py-3 hover:opacity-90">{tr.send}</button><button type="button" onClick={() => go("wa")} className="border border-gold text-gold rounded-full px-7 py-3 hover:bg-gold hover:text-black transition">{tr.sendWa}</button></div>
+              <p role="status" className="text-gold">{status === "ok" ? tr.ok : ""}</p>
             </form></div></section>
       </main>
 
