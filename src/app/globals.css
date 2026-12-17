@@ -1,0 +1,9 @@
+@import "tailwindcss";
+:root{--bg:#090909;--bg2:#141414;--gold:#C9A96E;--fg:#F5F5F5;--mute:#A1A1A1;--line:#ffffff1a}
+[data-theme="light"]{--bg:#FAF8F4;--bg2:#FFFFFF;--fg:#141414;--mute:#5E5E5E;--line:#00000018;--gold:#9C7A3C}
+@theme inline{--color-bg:var(--bg);--color-bg2:var(--bg2);--color-gold:var(--gold);--color-fg:var(--fg);--color-mute:var(--mute);--color-line:var(--line)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body),var(--font-bn),sans-serif}
+.serif{font-family:var(--font-serif),var(--font-bn),serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

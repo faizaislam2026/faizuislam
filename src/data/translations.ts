@@ -1,0 +1,71 @@
+export type Lang = "en" | "bn";
+export const nav = ["home","about","skills","services","portfolio","experience","testimonials","faq","contact"] as const;
+type Dict = { nav: string[] } & { [key: string]: string | string[] };
+export const t: Record<Lang, Dict> = {
+  en: {
+    nav: ["Home","About","Skills","Services","Portfolio","Experience","Testimonials","FAQ","Contact"],
+    heroTitle: "Creative Design. Meaningful Experiences.",
+    heroSub: "I'm Faiza Islam, a Graphic & Web Designer passionate about creating meaningful visual identities and elegant digital experiences.",
+    work: "View My Work", contact: "Contact Me", cv: "Download CV",
+    aboutTitle: "About Me",
+    about1: "I help individuals, businesses, startups and brands build strong visual identities and professional digital experiences, from logos and print to clean, modern websites.",
+    about2: "My approach is simple: understand the story, keep the design considered and minimal, and deliver work that feels refined and works in the real world.",
+    skillsTitle: "Skills & Expertise", servicesTitle: "Services", portfolioTitle: "Selected Work",
+    all: "All Projects", viewProject: "View Project", learnMore: "Contact", emptyProjects: "Projects will appear here soon.",
+    expTitle: "Experience", expRole: "Graphic & Web Design", expText: "Hands-on design work across branding, print and digital.",
+    testTitle: "Testimonials", testEmpty: "Client reviews will be shown here once real feedback is available.",
+    faqTitle: "FAQ", contactTitle: "Let's Work Together",
+    name: "Full Name", email: "Email Address", subject: "Subject", service: "Service", message: "Message",
+    send: "Send Message", sending: "Sending…", ok: "Thank you! Your message has been sent.", err: "Something went wrong. Please email or WhatsApp me directly.",
+    location: "Location", rights: "All Rights Reserved.", footerText: "Graphic & Web Designer crafting visual identities and elegant digital experiences.", top: "Back to top",
+  },
+  bn: {
+    nav: ["হোম","আমার সম্পর্কে","দক্ষতা","সার্ভিস","পোর্টফোলিও","অভিজ্ঞতা","রিভিউ","প্রশ্নোত্তর","যোগাযোগ"],
+    heroTitle: "সৃজনশীল ডিজাইন। অর্থবহ অভিজ্ঞতা।",
+    heroSub: "আমি ফাইজা ইসলাম, একজন গ্রাফিক ও ওয়েব ডিজাইনার। অর্থবহ ভিজ্যুয়াল আইডেন্টিটি ও মার্জিত ডিজিটাল অভিজ্ঞতা তৈরি করাই আমার আগ্রহ।",
+    work: "আমার কাজ দেখুন", contact: "যোগাযোগ করুন", cv: "সিভি ডাউনলোড",
+    aboutTitle: "আমার সম্পর্কে",
+    about1: "আমি ব্যক্তি, ব্যবসা, স্টার্টআপ ও ব্র্যান্ডকে শক্তিশালী ভিজ্যুয়াল আইডেন্টিটি এবং পেশাদার ডিজিটাল অভিজ্ঞতা গড়তে সাহায্য করি।",
+    about2: "আমার পদ্ধতি সহজ: গল্পটি বোঝা, ডিজাইন পরিচ্ছন্ন রাখা এবং বাস্তবে কার্যকর মার্জিত কাজ দেওয়া।",
+    skillsTitle: "দক্ষতা", servicesTitle: "সার্ভিস", portfolioTitle: "নির্বাচিত কাজ",
+    all: "সব প্রজেক্ট", viewProject: "প্রজেক্ট দেখুন", learnMore: "যোগাযোগ", emptyProjects: "প্রজেক্ট শীঘ্রই এখানে দেখা যাবে।",
+    expTitle: "অভিজ্ঞতা", expRole: "গ্রাফিক ও ওয়েব ডিজাইন", expText: "ব্র্যান্ডিং, প্রিন্ট ও ডিজিটাল ডিজাইনে হাতে-কলমে কাজ।",
+    testTitle: "ক্লায়েন্ট রিভিউ", testEmpty: "বাস্তব ফিডব্যাক পাওয়া গেলে রিভিউ এখানে দেখানো হবে।",
+    faqTitle: "প্রশ্নোত্তর", contactTitle: "চলুন একসাথে কাজ করি",
+    name: "পূর্ণ নাম", email: "ইমেইল", subject: "বিষয়", service: "সার্ভিস", message: "বার্তা",
+    send: "বার্তা পাঠান", sending: "পাঠানো হচ্ছে…", ok: "ধন্যবাদ! আপনার বার্তা পাঠানো হয়েছে।", err: "কিছু সমস্যা হয়েছে। সরাসরি ইমেইল বা হোয়াটসঅ্যাপ করুন।",
+    location: "অবস্থান", rights: "সর্বস্বত্ব সংরক্ষিত।", footerText: "গ্রাফিক ও ওয়েব ডিজাইনার, ভিজ্যুয়াল আইডেন্টিটি ও মার্জিত ডিজিটাল অভিজ্ঞতা নির্মাণে নিবেদিত।", top: "উপরে যান",
+  },
+};
+export const services = [
+  ["Logo Design","লোগো ডিজাইন","Distinctive marks that capture a brand's character.","PenTool"],
+  ["Brand Identity Design","ব্র্যান্ড আইডেন্টিটি","Cohesive color, type and visual systems.","Layers"],
+  ["Business Card Design","বিজনেস কার্ড","Clean, memorable cards ready for print.","CreditCard"],
+  ["CV / Resume Design","সিভি / রেজিউমে","Well-structured CVs that present you clearly.","FileText"],
+  ["Presentation Design","প্রেজেন্টেশন","Clear, polished slides for pitches and talks.","Presentation"],
+  ["Poster Design","পোস্টার ডিজাইন","Bold layouts for events and campaigns.","ImageIcon"],
+  ["Letterhead Design","লেটারহেড","Professional stationery that matches your brand.","Mail"],
+  ["Social Media Design","সোশ্যাল মিডিয়া ডিজাইন","Consistent, eye-catching post and cover designs.","Share2"],
+  ["Web Design","ওয়েব ডিজাইন","Modern website layouts focused on clarity.","Monitor"],
+  ["UI/UX Design","ইউআই/ইউএক্স ডিজাইন","User-friendly interface design, prototyped in Figma.","Layout"],
+  ["Landing Page Design","ল্যান্ডিং পেজ","Focused single pages designed to convert visitors.","MousePointerClick"],
+  ["Website Development","ওয়েবসাইট ডেভেলপমেন্ট","Design-to-web builds; scope discussed per project.","Code"],
+] as const;
+export const skills = [
+  { cat: "Graphic Design Tools", items: ["Adobe Illustrator","Adobe Photoshop"] },
+  { cat: "UI/UX Design Tools", items: ["Figma"] },
+  { cat: "Web Design Skills", items: [] as string[] },
+  { cat: "Development Skills", items: [] as string[] },
+];
+export const faq: [string,string][] = [
+  ["Who is Faiza Islam?","Faiza is a Graphic & Web Designer from Lakshmipur, Bangladesh, with 1–2 years of experience in visual identity and digital design."],
+  ["What design services does she offer?","Logo, brand identity, print and presentation design, social media graphics, web and UI/UX design, landing pages and website development. See the Services section."],
+  ["How can I hire her?","Send a message through the contact form, email or WhatsApp with a short brief about your project."],
+  ["Does she work with international clients?","Please get in touch with your project details and timezone, and she will let you know."],
+  ["Can she create custom designs?","Yes. Work is created around each client's needs rather than from fixed templates."],
+  ["How can clients view previous projects?","Browse the Portfolio section, or her Behance profile linked in the footer."],
+  ["How can clients contact her?","Via the contact form, email faizaislam2976@gmail.com or WhatsApp +8801875722974."],
+  ["How long does a project take?","It depends on scope. A timeline is agreed after she reviews your brief."],
+  ["What tools does she use?","Adobe Illustrator, Adobe Photoshop and Figma."],
+  ["Does she offer website design services?","Yes, web design, UI/UX and landing pages. Development scope is discussed per project."],
+];
